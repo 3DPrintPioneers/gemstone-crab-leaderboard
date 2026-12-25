@@ -1,0 +1,44 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.gemstonecrableaderboard'
+version = '1.0.0-rc.1'
+
+repositories {
+    maven {
+        url = 'https://repo.runelite.net'
+        content { includeGroupByRegex('net\\.runelite.*') }
+    }
+    mavenCentral()
+}
+
+def runeLiteVersion = providers.gradleProperty('runeliteVersion').getOrElse('latest.release')
+def pluginMainClass = 'com.gemstonecrableaderboard.Launcher'
+
+dependencies {
+    compileOnly "net.runelite:client:$runeLiteVersion"
+    testImplementation "net.runelite:client:$runeLiteVersion"
+    testImplementation "net.runelite:jshell:$runeLiteVersion"
+    testImplementation 'org.mockito:mockito-core:4.11.0'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(11)
+}
+
+
+tasks.register('run', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = pluginMainClass
+    jvmArgs '-ea', '--add-opens=java.base/java.lang.reflect=ALL-UNNAMED'
+    systemProperty 'user.home', layout.buildDirectory.dir('dev-profile').get().asFile.absolutePath
+    args '--developer-mode', '--disable-telemetry'
+    if (project.hasProperty('checkLauncher')) args '--help'
+}
+test {
+    systemProperty 'user.home', layout.buildDirectory.dir('test-home').get().asFile.absolutePath
+    systemProperty 'java.awt.headless', 'true'
+}

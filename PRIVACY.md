@@ -1,0 +1,11 @@
+# Gemstone Crab Leaderboard privacy
+
+**Default use.** Both leaderboard switches are off. Timers, XP and local history do not need this plugin's web service. RuneLite stores settings and character counters using its normal configuration system. On first use, existing Gemstone Crab counters for the same RuneScape profile can seed local history. The plugin never writes to the other plugin's settings.
+
+**Viewing.** The independent service at https://crab-compass.3dprintpioneers.workers.dev receives your IP address, requested period, sort and row limit. Live requests also include the current world and site. A view request does not include your player name or publishing key.
+
+**Publishing.** Your chosen character publicly shares its name, estimated damage, total combat XP and XP by skill, with the current world and crab site discoverable through live results. Reports include a random visit identifier, report time and estimated end time. A random reporting key is stored in the plugin directory on this device and sent over HTTPS for uploads and deletion. Keep it private. The server uses a digest to group scores and displays a short identifier. The plugin checks the local profile to match your character. It does not send your account hash, credentials, chat, inventory, exact coordinates, other players' names or the local gem log.
+
+**Retention.** Cloudflare processes requests and IP addresses for delivery and rate limiting. The leaderboard database stores no raw IP column. Detailed visits are eligible for cleanup after 25 hours. Cleanup runs on traffic at most once per hour. Daily totals and the latest display name remain until deleted. Hosting logs and caches are separate from the scores database. Public information can be copied by others.
+
+**Control.** Turn off publishing to discard pending reports and stop new uploads. An in-flight request may finish. Viewing is independent. To remove results linked to this installation, disable publishing and use `::gcldelete` then `::gclconfirm` within 50 game ticks while logged into the same character. This deletes the player entry, visits and calendar scores for this key. Other installations, local history and third-party copies are unaffected. Losing your key can prevent self-service removal. For support, open a repository issue without including private keys or login details.
